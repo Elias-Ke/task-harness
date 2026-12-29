@@ -1,4 +1,4 @@
-// 只查询发现状态，不启动会话，不输出命令、配置内容或用户路径。
+// 归档实验：只查询发现状态，不启动会话，不输出命令、配置内容或用户路径。
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';

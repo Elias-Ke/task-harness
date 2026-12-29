@@ -1,4 +1,4 @@
-// 历史回放：仅校验已声明的任务，不从任意补丁猜测开发意图。
+// 归档实验：仅校验已声明的任务，不从任意补丁猜测开发意图。
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';

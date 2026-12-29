@@ -1,5 +1,7 @@
 # Codex 原生机制实验记录
 
+> 历史实验已归档，使用[开发方法](09-development-method-v2.md)无需运行这些脚本。
+
 2026-12-28。本机 codex-cli 0.163.0。结论：隔离目录的原生 PreToolUse 已实际拦截不符合固定规则的 apply_patch，并放行指定补丁。**尚未在桌面客户端接通任务控制器，未验证「继续」时的任务选择。**
 
 ## 本轮试验
@@ -7,8 +9,8 @@
 | 入口 | 结果 | 边界 |
 |---|---|---|
 | rtk proxy codex features list | hooks、goals 均 stable、true | 功能可用不等于当前会话执行过 Hook |
-| [本机 App Server 查询](../experiments/list-hooks.mjs) | initialize → initialized → hooks/list，目录 task-harness，14 条 enabled + trusted，3 条 enabled + modified，0 warnings、0 errors | 现有定义，非本项目新增；不是实际触发记录。未修改任何信任或配置 |
-| [历史范围回放](../experiments/replay.mjs) | 取 c32b1eb1 的计划第 13–15 行，另断言第 22 行。RD-08.6 范围内；RD-09.1 至 09.4、RD-10.1 均范围外。RD-06.2、07.3、08.4 为额外范围正例 | 固定历史选择，未给模型重新选任务；不校验全部子编号、依赖或代码意图 |
+| [本机 App Server 查询](../archive/list-hooks.mjs) | initialize → initialized → hooks/list，目录 task-harness，14 条 enabled + trusted，3 条 enabled + modified，0 warnings、0 errors | 现有定义，非本项目新增；不是实际触发记录。未修改任何信任或配置 |
+| [历史范围回放](../archive/replay.mjs) | 取 c32b1eb1 的计划第 13–15 行，另断言第 22 行。RD-08.6 范围内；RD-09.1 至 09.4、RD-10.1 均范围外。RD-06.2、07.3、08.4 为额外范围正例 | 固定历史选择，未给模型重新选任务；不校验全部子编号、依赖或代码意图 |
 | 同脚本的模拟标准输入输出 | 5 项通过：继续时附加未验项；模拟申领 RD-08.6 不拒绝；拒绝 RD-09.1、10.1 和缺编号 | 申领工具为虚构样本。未让 Codex 真正接收该返回值，不是原生拦截 |
 
 发现明细：trusted 中 PreToolUse、PermissionRequest、SessionStart、UserPromptSubmit、Stop 各 2 条，PostToolUse、SubagentStart、SubagentStop、Interrupt 各 1 条。另有 SessionStart、UserPromptSubmit、SubagentStart 各 1 条 modified。未发现 PreCompact 或 PostCompact 定义。发现结果会随配置变化，复核看脚本输出。
