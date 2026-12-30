@@ -10,7 +10,7 @@
 
 ### Issue tracker
 
-本地 Markdown 跟踪本项目的工作，每个 Issue 一个文件。见 [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md)。
+新需求或续做时，先按 [v3.0 动态门禁](docs/development-method-v3/method.md)创建或读取 `docs/<需求名>/README.md`。需要拆票时，每个 Issue 一个文件，见 [本地跟踪约定](docs/agents/issue-tracker.md)。
 
 ### Triage labels
 
